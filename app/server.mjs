@@ -41,7 +41,7 @@ const auth_levels = {
 				const path = child_app.path.replace(/\/$/, '');
 
 				app.use(alias, (req, res) => {
-					res.redirect(302, path + req.originalUrl.slice(alias.length));
+					res.redirect(302, req.originalUrl.replace(alias, path)) // path + req.originalUrl.slice(alias.length));
 				});
 			}
 
