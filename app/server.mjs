@@ -37,14 +37,14 @@ const auth_levels = {
 			const auth_middleware = (child_app.auth && auth_levels.hasOwnProperty(child_app.auth)) ? auth_levels[child_app.auth] : auth.isPublic
 
 			if (child_app.alias) {
-				// const alias = child_app.alias.replace(/\/$/, '');
-				// const path = child_app.path.replace(/\/$/, '');
+				if(Array.isArray(child_app.alias)) {
+					for(const child_app_alias of child_app.alias) {
+						app.use(child_app_alias, auth_middleware, child_app_source)
 
-				app.use(child_app.alias, (req, res) => {
-					const redirect_url = req.originalUrl.replace(child_app.alias, child_app.path)
-					console.debug("dedirecting to: " + redirect_url)
-					res.redirect(302, redirect_url) // path + req.originalUrl.slice(alias.length));
-				});
+					}
+				} else {
+					app.use(child_app.alias, auth_middleware, child_app_source);
+				}
 			}
 
 			app.use(child_app.path, auth_middleware, child_app_source);
