@@ -35,6 +35,16 @@ const auth_levels = {
 			console.debug(`loading child app source ${child_app.source}`)
 			const child_app_source = (await import (child_app.source)).default;
 			const auth_middleware = (child_app.auth && auth_levels.hasOwnProperty(child_app.auth)) ? auth_levels[child_app.auth] : auth.isPublic
+
+			if (child_app.alias) {
+				const alias = child_app.alias.replace(/\/$/, '');
+				const path = child_app.path.replace(/\/$/, '');
+
+				app.use(alias, (req, res) => {
+					res.redirect(302, path + req.originalUrl.slice(alias.length));
+				});
+			}
+
 			app.use(child_app.path, auth_middleware, child_app_source);
 		}
 	}
