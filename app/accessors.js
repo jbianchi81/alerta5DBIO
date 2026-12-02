@@ -66,6 +66,7 @@ internal.ctm_ws = require('./accessors/ctm_ws').Client
 internal.gefs_atmos = require('./accessors/gefs_atmos').Client
 internal.wrf = require('./accessors/wrf.js').Client
 internal.cosmo = require('./accessors/cosmo.js').Client
+internal.sihn_page = require('./accessors/sihn_page.js').Client
 
 // Promise.allSettled polyfill
 

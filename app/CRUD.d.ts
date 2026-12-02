@@ -33,6 +33,7 @@ export class observacion extends baseModel implements Observacion {
 
 export class observaciones extends BaseArray {
     constructor(args: ObservacionDict[]|observacion[])
+    async create(options? : any, client? : Client) : Promise<ObservacionDict[]>
 }
 
 export type ObservacionRaster = {
